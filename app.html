@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PureScan AI - Complete Solution Framework</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+tailwind.config = {
+theme:{
+extend: {
+                    colors: {
+                        brand: {
+                            100: '#E0FDF4',
+                            500: '#64F4D9',
+                            600: '#4CE9CC',
+                            900: '#112F2B',
+                        },
+                        darkBg: '#1C2624'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700&display=swap');
+body { font-family: 'Inter', sans-serif; background: #0f1413; }
+.app-container { max-width: 450px; min-height : 100vh; margin: 0 auto; background: #F8FAFC; position: relative; }
+
+@media(min-width: 1024px) {
+body { background: #121817; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+.app-container { min-height: 850px; height: 850px; border-radius: 40px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); overflow: hidden; border: 8px solid #2D3748; }
+}
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+
+<body class="text-slate-800 antialiased">
+
+<div class="app-container flex flex-col relative shadow-2xl overflow-y-auto hide-scrollbar">
+        
+    <div id="view-login" class="view flex-1 flex flex-col justify-between p-8 bg-gradient-to-tr from-slate-50 via-teal-50/20 to-emerald-50/40">
+        <div class="flex-1 flex flex-col items-center justify-center my-auto">
+            <div class="relative w-28 h-28 bg-white rounded-3xl shadow-md flex items-center justify-center mb-8 border border-slate-100/80">
+                <div class="w-16 h-16 rounded-full bg-brand-500/30 relative flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-brand-500 to-emerald-400 opacity-60"></div>
+                    <i data-lucide="search" class="w-8 h-8 text-brand-900 relative z-10 font-bold"></i>
+                </div>
+                <div class="absolute -top-1 -right-1 w-6 h-6 bg-red-400 rounded-full flex items-center justify-center shadow">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-white fill-white"></i>
+                </div>
+            </div>
+
+            <h1 class="text-3xl font-bold text-slate-900 tracking-tight text-center">PureScan AI</h1>
+            <p class="text-slate-500 text-sm mt-1 mb-8 font-medium">Secure Login Portal</p>
+
+            <form id="auth-form" class="w-full space-y-4">
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </span>
+                    <input type="email" id="login-email" required
+                        class="w-full pl-12 pr-4 py-3.5 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all text-slate-800 shadow-sm font-medium" placeholder="Username or Email">
+                </div>
+
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                        <i data-lucide="lock" class="w-5 h-5"></i>
+                    </span>
+                    <input type="password" id="login-password"  required
+                        class="w-full pl-12 pr-12 py-3.5 bg-white border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all text-slate-800 shadow-sm font-medium" placeholder="Password">
+                </div>
+
+                <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-brand-900 font-bold py-4 rounded-2xl shadow-lg shadow-brand-500/20 transition-all tracking-wide uppercase text-sm mt-2">
+                    Login
+                </button>
+            </form>
+        </div>
+        <div class="pt-4 flex justify-center">
+            <button onclick="switchView('dashboard')" class="inline-flex items-center gap-2 font-semibold text-slate-800 hover:gap-3 transition-all text-sm">
+                Sign Up Now! <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="view-dashboard" class="view hidden flex-1 flex flex-col bg-slate-50 pb-24">
+        <div class="p-6 pb-4 flex items-center justify-between bg-white border-b border-slate-100">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-amber-800 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-inner">F</div>
+                <div>
+                    <span class="text-xs text-slate-400 block font-medium">Welcome back,</span>
+                    <h2 class="text-base font-bold text-slate-800 leading-tight">Farjana!</h2>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 relative"><i data-lucide="bell" class="w-5 h-5"></i></button>
+            </div>
+        </div>
+
+        <div class="p-5 space-y-5 flex-1 overflow-y-auto hide-scrollbar">
+            <div class="bg-darkBg text-white rounded-[2.5rem] p-6 shadow-xl relative overflow-hidden">
+                <div class="flex justify-between items-start mb-2">
+                    <span class="bg-emerald-950/80 border border-emerald-500/30 text-emerald-400 text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wide">Overall Health Matrix</span>
+                </div>
+                <div class="flex items-baseline gap-1 mb-4">
+                    <span class="text-6xl font-bold tracking-tight">84</span>
+                    <span class="text-slate-400 text-xl font-medium">/100</span>
+                </div>
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="flex-1 bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                        <div class="bg-brand-500 h-full w-[84%] rounded-full"></div>
+                    </div>
+                    <span class="text-xs text-brand-500 font-bold whitespace-nowrap">+4% vs last week</span>
+                </div>
+                <button onclick="switchView('scan')" class="w-full bg-brand-500 hover:bg-brand-600 text-brand-900 font-bold py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 transition-all">
+                    <i data-lucide="camera" class="w-5 h-5"></i> START NEW SCAN
+                </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div onclick="switchView('fuzzy')" class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all cursor-pointer">
+                    <div class="w-10 h-10 rounded-2xl bg-brand-100/80 flex items-center justify-center text-brand-600 mb-4"><i data-lucide="search" class="w-5 h-5"></i></div>
+                    <h3 class="font-bold text-slate-800 text-sm">Fuzzy Search</h3>
+                    <p class="text-xs text-slate-400 mt-1 font-medium">Check 500+ chemicals</p>
+                </div>
+                <div onclick="switchView('lab')" class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-all cursor-pointer">
+                    <div class="w-10 h-10 rounded-2xl bg-rose-50 flex items-center justify-center text-rose-500 mb-4"><i data-lucide="beaker" class="w-5 h-5"></i></div>
+                    <h3 class="font-bold text-slate-800 text-sm">Ingredient Lab</h3>
+                    <p class="text-xs text-slate-400 mt-1 font-medium">Decode any product</p>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-slate-800 text-sm mb-3 px-1">Recent Scans</h3>
+                <div id="recent-scans-list" class="space-y-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-scan" class="view hidden flex-1 flex flex-col bg-neutral-900 text-white relative">
+        <div class="absolute inset-0 bg-neutral-800 overflow-hidden">
+            <canvas id="camera-canvas" class="w-full h-full object-cover opacity-80"></canvas>
+        </div>
+
+        <div id="ocr-loading-overlay" class="absolute inset-0 bg-black/70 z-50 flex flex-col items-center justify-center p-6 hidden">
+            <div class="w-16 h-16 border-4 border-t-brand-500 border-slate-700 rounded-full animate-spin mb-4"></div>
+            <p class="font-bold text-brand-500 tracking-wider text-sm uppercase animate-pulse">EasyOCR Engine Active</p>
+            <p class="text-xs text-slate-400 mt-1 text-center font-medium">Converting image matrix via OpenCV pipelines...</p>
+        </div>
+
+        <div class="relative z-10 flex-1 flex flex-col justify-between p-6 pt-8">
+            <div class="flex items-center justify-between">
+                <button onclick="switchView('dashboard')" class="w-10 h-10 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <div class="bg-black/40 backdrop-blur-md px-4 py-1.5 rounded-full flex items-center gap-2 border border-white/10">
+                    <span class="w-2 h-2 bg-rose-500 rounded-full animate-pulse"></span>
+                    <span class="text-xs font-bold tracking-widest text-slate-200">LIVE AI READY</span>
+                </div>
+                <button id="toggle-flash" class="w-10 h-10 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white"><i data-lucide="zap" class="w-5 h-5"></i></button>
+            </div>
+
+            <div class="w-72 h-72 border-2 border-brand-500/70 rounded-[2.5rem] mx-auto relative flex flex-col items-center justify-center p-6 box-content">
+                <div class="absolute top-4 left-4 w-6 h-6 border-t-4 border-l-4 border-brand-500 rounded-tl-lg"></div>
+                <div class="absolute top-4 right-4 w-6 h-6 border-t-4 border-r-4 border-brand-500 rounded-tr-lg"></div>
+                <div class="absolute bottom-4 left-4 w-6 h-6 border-b-4 border-l-4 border-brand-500 rounded-bl-lg"></div>
+                <div class="absolute bottom-4 right-4 w-6 h-6 border-b-4 border-r-4 border-brand-500 rounded-br-lg"></div>
+                <span class="text-center font-bold text-xs uppercase tracking-widest text-brand-400">ALIGN INGREDIENTS IN FRAME</span>
+                <p id="scan-hint-text" class="text-center text-[10px] text-slate-300 mt-2 font-medium bg-black/40 px-3 py-1 rounded-full backdrop-blur-sm">Scanning packet parameters...</p>
+            </div>
+
+            <div class="flex items-center justify-between px-8 pb-4">
+                <button class="w-12 h-12 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white border border-white/10"><i data-lucide="image" class="w-5 h-5"></i></button>
+                <button id="trigger-capture" class="w-20 h-20 rounded-full bg-brand-500 flex items-center justify-center text-brand-900 p-1"><span class="w-full h-full rounded-full border-4 border-white bg-brand-500"></span></button>
+                <button id="cycle-camera-filter" class="w-12 h-12 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white border border-white/10"><i data-lucide="refresh-cw" class="w-5 h-5"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-fuzzy" class="view hidden flex-1 flex flex-col bg-slate-50 pb-24">
+        <div class="p-5 bg-white border-b border-slate-100 sticky top-0 z-10">
+            <div class="flex items-center gap-3 mb-4">
+                <button onclick="switchView('dashboard')" class="text-slate-600"><i data-lucide="arrow-left" class="w-6 h-6"></i></button>
+                <h2 class="text-lg font-bold text-slate-900">Chemical Repository</h2>
+            </div>
+            <div class="relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"><i data-lucide="search" class="w-5 h-5"></i></span>
+                <input type="text" id="fuzzy-search-input" class="w-full pl-12 pr-4 py-3 bg-slate-100 border-0 rounded-2xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm font-medium" placeholder="Type toxicant or active ingredient...">
+            </div>
+        </div>
+        
+        <div class="p-5 flex-1 overflow-y-auto hide-scrollbar">
+            <div id="fuzzy-results-count" class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">All Chemicals</div>
+            <div id="fuzzy-results-list" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <div id="educational-insight-modal" class="absolute inset-0 bg-black/60 z-50 flex flex-col justify-end transition-all transform translate-y-full hidden">
+        <div class="bg-white rounded-t-[2.5rem] p-6 space-y-4 max-h-[80%] overflow-y-auto shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2">
+                    <div id="modal-risk-icon-frame" class="w-8 h-8 rounded-xl flex items-center justify-center"></div>
+                    <h3 id="modal-chem-name" class="font-bold text-slate-900 text-lg">Chemical Title</h3>
+                </div>
+                <button onclick="closeInsightModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <span class="text-[10px] font-bold tracking-wider text-slate-400 uppercase block">Dermatological Safety Profile</span>
+                    <div id="modal-safety-badge" class="inline-block mt-1 px-3 py-0.5 text-xs font-bold rounded-full">Safe</div>
+                </div>
+                <div>
+                    <span class="text-[10px] font-bold tracking-wider text-slate-400 uppercase block">Scientific Educational Explanation</span>
+                    <p id="modal-chem-desc" class="text-sm text-slate-600 mt-1 leading-relaxed font-medium">Scientific overview details go here.</p>
+                </div>
+            </div>
+            <div class="page-break pt-2">
+                <button onclick="closeInsightModal()" class="w-full bg-slate-900 text-white font-bold py-3.5 rounded-xl text-sm tracking-wide">Acknowledge Insight Record</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-lab" class="view hidden flex-1 flex flex-col bg-slate-50 pb-24">
+        <div class="p-5 bg-white border-b border-slate-100">
+            <div class="flex items-center gap-3 mb-2">
+                <button onclick="switchView('dashboard')" class="text-slate-600"><i data-lucide="arrow-left" class="w-6 h-6"></i></button>
+                <h2 class="text-lg font-bold text-slate-900">Ingredient Lab Matrix</h2>
+            </div>
+            <p class="text-xs text-slate-400 font-medium pl-9">Paste ingredient list blocks to run hazard safety vector assessments.</p>
+        </div>
+
+        <div class="p-5 space-y-4 flex-1 overflow-y-auto hide-scrollbar">
+            <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm space-y-3">
+                <textarea id="lab-textarea" rows="4" class="w-full bg-slate-50 border border-slate-100 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 font-medium text-slate-700" placeholder="Aqua, Niacinamide, Glycerin, Methylparaben, Formaldehyde..."></textarea>
+                <button onclick="analyzeLabIngredients()" class="w-full bg-brand-500 hover:bg-brand-600 text-brand-900 font-bold py-3 rounded-xl transition-all text-sm flex items-center justify-center gap-2 shadow-sm">
+                    <i data-lucide="cpu" class="w-4 h-4"></i> Decode Matrix Profile
+                </button>
+            </div>
+            <div id="lab-analysis-output" class="hidden space-y-4"></div>
+        </div>
+    </div>
+
+    <nav id="global-bottom-nav" class="hidden absolute bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-100 px-6 py-3 flex items-center justify-between z-40">
+        <button onclick="switchView('dashboard')" class="nav-item flex flex-col items-center gap-1 text-brand-600" data-target="dashboard">
+            <i data-lucide="home" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold tracking-wide">Home</span>
+        </button>
+        <button onclick="switchView('scan')" class="nav-item flex flex-col items-center gap-1 text-slate-400" data-target="scan">
+            <i data-lucide="aperture" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold tracking-wide">Scan</span>
+        </button>
+        <button onclick="switchView('fuzzy')" class="nav-item flex flex-col items-center gap-1 text-slate-400" data-target="fuzzy">
+            <i data-lucide="search" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold tracking-wide">Fuzzy</span>
+        </button>
+        <button onclick="switchView('lab')" class="nav-item flex flex-col items-center gap-1 text-slate-400" data-target="lab">
+            <i data-lucide="beaker" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold tracking-wide">Lab</span>
+        </button>
+    </nav>
+</div>
+
+<script>
+    // Global variable initialized empty to hold data coming from the Flask SQLite API
+    let chemicalDatabase = [];
+
+    // Safety color scheme style mapper helper based on Risk Levels found in SQLite
+    function getRiskStyles(riskLevel) {
+        const risk = String(riskLevel || "unknown").toLowerCase();
+        if (risk.includes("safe")) {
+            return { color: "bg-emerald-100 text-emerald-700", rawColor: "emerald" };
+        } else if (risk.includes("low") || risk.includes("moderate") || risk.includes("risk")) {
+            return { color: "bg-amber-100 text-amber-700", rawColor: "amber" };
+        } else {
+            return { color: "bg-rose-100 text-rose-700", rawColor: "rose" };
+        }
+    }
+
+    // Dynamic Database Loader Connective Pipeline with proper asynchronous loading structures
+    async function fetchChemicalsFromDatabase() {
+        const fuzzyListContainer = document.getElementById('fuzzy-results-list');
+        if (fuzzyListContainer) {
+            fuzzyListContainer.innerHTML = `
+                <div class="text-center py-12 text-slate-400 text-sm font-medium animate-pulse flex flex-col items-center gap-2">
+                    <div class="w-5 h-5 border-2 border-t-brand-500 border-slate-300 rounded-full animate-spin"></div>
+                    Synthesizing Database Vectors...
+                </div>`;
+        }
+
+        try {
+            const response = await fetch('http://127.0.0.1:5000/chemicals');
+            
+            if (!response.ok) {
+                throw new Error(`HTTP network fault response: ${response.status}`);
+            }
+            
+            const data = await response.json();
+            
+            if (!Array.isArray(data)) {
+                throw new TypeError("Expected array from backend context endpoint API, received instead: " + typeof data);
+            }
+            
+            // Re-mapping database columns safely into front-end matrix parameters with fallback options
+            chemicalDatabase = data.map(item => {
+                const nameStr = String(item?.Chemical_name || "Unidentified Compound");
+                const riskStr = String(item?.Risk_level || "Evaluation Pending");
+                const scoreNum = item?.Safety_score !== null && item?.Safety_score !== undefined ? Number(item.Safety_score) : 50;
+                const descStr = String(item?.Description || "No documentation available inside backend database repository.");
+                
+                const uiStyles = getRiskStyles(riskStr);
+                return {
+                    name: nameStr,
+                    risk: riskStr,
+                    score: scoreNum,
+                    desc: descStr,
+                    color: uiStyles.color,
+                    rawColor: uiStyles.rawColor
+                };
+            });
+
+            // Populate the search view container with real database records instantly on load
+            renderFuzzyItems(chemicalDatabase);
+        } catch (error) {
+            console.error("Critical Failure connecting to backend database script ecosystem: ", error);
+            if (fuzzyListContainer) {
+                fuzzyListContainer.innerHTML = `
+                    <div class="text-center py-12 text-rose-500 text-sm font-semibold bg-rose-50 rounded-2xl p-4 border border-rose-100">
+                        ⚠️ Repository Connection Error<br>
+                        <span class="text-xs font-medium text-slate-400 block mt-1">Verify local Flask instance matches port scheme.</span>
+                    </div>`;
+            }
+        }
+    }
+
+    const state = {
+        currentView: 'login',
+        scans: [
+            { id: 101, title: "Glow Serum Matrix", date: "Today, 14:22", status: "Clean", color: "text-emerald-500", bg: "bg-emerald-50" },
+            { id: 102, title: "Matte Foundation Powder", date: "Yesterday", status: "Hazard Found", color: "text-rose-500", bg: "bg-rose-50" }
+        ],
+        cameraFilters: ['normal', 'vintage', 'cyberpunk', 'mono'],
+        currentFilterIdx: 0,
+        flashActive: false
+    };
+
+    function switchView(viewId) {
+        document.querySelectorAll('.view').forEach(view => view.classList.add('hidden'));
+        const activeView = document.getElementById(`view-${viewId}`);
+        if (activeView) activeView.classList.remove('hidden');
+        
+        state.currentView = viewId;
+        const bottomNav = document.getElementById('global-bottom-nav');
+        if (viewId === 'login' || viewId === 'scan') bottomNav.classList.add('hidden');
+        else bottomNav.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            if (item.getAttribute('data-target') === viewId) {
+                item.classList.remove('text-slate-400');
+                item.classList.add('text-brand-600');
+            } else {
+                item.classList.remove('text-brand-600');
+                item.classList.add('text-slate-400');
+            }
+        });
+
+        if(viewId === 'scan') startSimulatedCamera();
+        else stopSimulatedCamera();
+    }
+
+   document.getElementById('auth-form').addEventListener('submit', async function(e){
+
+    e.preventDefault();
+
+    const email = document.getElementById('login-email').value.trim();
+    const password = document.getElementById('login-password').value.trim();
+
+    try {
+
+        const response = await fetch('http://127.0.0.1:5000/login', {
+
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'application/json'
+            },
+
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+
+        });
+
+        const result = await response.json();
+
+        if(result.success){
+
+            alert("Login Successful ✅");
+
+            switchView('dashboard');
+
+        } else {
+
+            alert("Invalid Email or Password ❌");
+
+        }
+
+    } catch(error){
+
+        console.log(error);
+
+        alert("Server Error ⚠️");
+
+    }
+
+});
+
+    function renderDashboardScans() {
+        const container = document.getElementById('recent-scans-list');
+        container.innerHTML = state.scans.map(scan => `
+            <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between hover:scale-[1.01] transition-transform">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-500"><i data-lucide="package" class="w-5 h-5"></i></div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-xs">${scan.title}</h4>
+                        <span class="text-[10px] text-slate-400 font-medium block">${scan.date}</span>
+                    </div>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-wider ${scan.bg} ${scan.color} px-2.5 py-1 rounded-lg">${scan.status}</span>
+            </div>
+        `).join('');
+        lucide.createIcons();
+    }
+
+    // Search System
+    const searchInput = document.getElementById('fuzzy-search-input');
+    searchInput.addEventListener('keyup', function(e) {
+        const token = e.target.value.toLowerCase().trim();
+        const filtered = chemicalDatabase.filter(chem => chem.name.toLowerCase().includes(token));
+        renderFuzzyItems(filtered);
+    });
+
+    function renderFuzzyItems(itemsList) {
+        const container = document.getElementById('fuzzy-results-list');
+        document.getElementById('fuzzy-results-count').textContent = `Matching Records (${itemsList.length})`;
+        
+        if (itemsList.length === 0) {
+            container.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm font-medium">No records found.</div>`;
+            return;
+        }
+
+        container.innerHTML = itemsList.map((chem, idx) => `
+            <div onclick="openInsightModal('${chem.name.replace(/'/g, "\\'")}')" class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm flex justify-between items-center cursor-pointer hover:border-brand-500/50 transition-colors">
+                <div>
+                    <h4 class="font-bold text-slate-800 text-sm">${chem.name}</h4>
+                    <p class="text-xs text-slate-400 mt-0.5 truncate max-w-[250px]">${chem.desc}</p>
+                </div>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${chem.color}">${chem.risk}</span>
+            </div>
+        `).join('');
+        lucide.createIcons();
+    }
+
+    // Modal Educational Component Methods 
+    function openInsightModal(chemName) {
+        const chem = chemicalDatabase.find(c => c.name === chemName);
+        if(!chem) return;
+
+        document.getElementById('modal-chem-name').textContent = chem.name;
+        document.getElementById('modal-chem-desc').textContent = chem.desc;
+        
+        const badge = document.getElementById('modal-safety-badge');
+        badge.textContent = `${chem.risk} (Score: ${chem.score}/100)`.trim();
+        badge.className = `inline-block mt-1 px-3 py-0.5 text-xs font-bold rounded-full ${chem.color}`;
+        
+        const iconFrame = document.getElementById('modal-risk-icon-frame');
+        iconFrame.className = `w-8 h-8 rounded-xl flex items-center justify-center bg-${chem.rawColor}-100 text-${chem.rawColor}-600`;
+        iconFrame.innerHTML = `<i data-lucide="shield-alert" class="w-5 h-5"></i>`;
+
+        const modal = document.getElementById('educational-insight-modal');
+        modal.classList.remove('hidden');
+        setTimeout(() => modal.classList.remove('translate-y-full'), 10);
+        lucide.createIcons();
+    }
+
+    function closeInsightModal() {
+        const modal = document.getElementById('educational-insight-modal');
+        modal.classList.add('translate-y-full');
+        setTimeout(() => modal.classList.add('hidden'), 300);
+    }
+
+    // Lab Analyzer
+    function analyzeLabIngredients() {
+        const text = document.getElementById('lab-textarea').value.toLowerCase();
+        const outputBlock = document.getElementById('lab-analysis-output');
+        if(!text.trim()) return;
+        
+        // Flags hazards if safety score drops below 50 points
+        let foundHazards = chemicalDatabase.filter(chem => chem.score < 50 && text.includes(chem.name.toLowerCase()));
+
+        outputBlock.classList.remove('hidden');
+        if(foundHazards.length > 0) {
+            outputBlock.innerHTML = `
+                <div class="bg-rose-50 text-rose-900 p-4 rounded-2xl border border-rose-100 text-sm space-y-2">
+                    <div class="flex items-center gap-2 font-bold text-rose-700 mb-1"><i data-lucide="alert-triangle" class="w-5 h-5"></i> Core Threat Flagged</div>
+                    <p>Matrix processing found dangerous substances matching database vectors:</p>
+                    <div class="space-y-1.5 pt-1">
+                        ${foundHazards.map(h => `<div class="bg-white/80 p-2 rounded-lg font-semibold text-xs text-rose-700 border border-rose-200/40">⚠️ ${h.name} - ${h.desc}</div>`).join('')}
+                    </div>
+                </div>`;
+        } else {
+            outputBlock.innerHTML = `
+                <div class="bg-emerald-50 text-emerald-900 p-4 rounded-2xl border border-emerald-100 text-sm"><div class="flex items-center gap-2 font-bold text-emerald-700 mb-1"><i data-lucide="shield-check" class="w-5 h-5"></i> Bio-Clean Verification</div>No hazardous components found. Structure safe.</div>`;
+        }
+        lucide.createIcons();
+    }
+
+    // Camera Simulated Framework Core
+    let canvasInterval = null;
+    const canvas = document.getElementById('camera-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function startSimulatedCamera() {
+        canvas.width = 450; canvas.height = 700;
+        let frameCount = 0;
+        canvasInterval = setInterval(() => {
+            frameCount++;
+            ctx.fillStyle = '#1e1e24'; ctx.fillRect(0,0, canvas.width, canvas.height);
+            ctx.save(); ctx.translate(canvas.width/2, canvas.height/2);
+            ctx.rotate(Math.sin(frameCount * 0.01) * 0.1);
+            ctx.fillStyle = "#C68B59"; ctx.beginPath(); ctx.roundRect(-100, -100, 200, 200, 24); ctx.fill();
+            ctx.fillStyle = '#333';
+            for(let i=0; i<3; i++){
+                for(let j=0; j<3; j++){
+                    ctx.beginPath(); ctx.arc(-60 + (j*60), -60 + (i*60), 18, 0, Math.PI*2);
+                    ctx.fillStyle = `hsl(${(frameCount + (i*30) + (j*45)) % 360}, 65%, 60%)`; ctx.fill();
+                }
+            }
+            ctx.restore();
+            if(state.cameraFilters[state.currentFilterIdx] === 'cyberpunk') {
+                let data = ctx.getImageData(0,0,canvas.width,canvas.height);
+                for(let i=0;i<data.data.length;i+=4){data.data[i]*=1.5; data.data[i+2]*=1.8;}
+                ctx.putImageData(data,0,0);
+            }
+        }, 33);
+    }
+
+    function stopSimulatedCamera() { clearInterval(canvasInterval); }
+
+    document.getElementById('cycle-camera-filter').addEventListener('click', () => {
+        state.currentFilterIdx = (state.currentFilterIdx + 1) % state.cameraFilters.length;
+    });
+    document.getElementById('toggle-flash').addEventListener('click', function() {
+        state.flashActive = !state.flashActive; this.classList.toggle('text-amber-400');
+    });
+
+    // Trigger OCR Interception Execution Flow 
+    document.getElementById('trigger-capture').addEventListener('click', () => {
+        const overlay = document.getElementById('ocr-loading-overlay');
+        overlay.classList.remove('hidden'); // Show OpenCV/EasyOCR loader screen overlay 
+
+        setTimeout(() => {
+            overlay.classList.add('hidden');
+            state.scans.unshift({
+                id: Date.now(),
+                title: "AI Scanned Cosmetics Palette",
+                date: "Just Now",
+                status: "Clean",
+                color: "text-emerald-500",
+                bg: "bg-emerald-50"
+            });
+            renderDashboardScans();
+            switchView('dashboard');
+        }, 2200); // 2.2-second computing layout loop
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+        lucide.createIcons(); 
+        renderDashboardScans(); 
+        fetchChemicalsFromDatabase(); // Triggers the dynamic SQLite database pull pipeline!
+    });
+</script>
+</body>
+</html>
